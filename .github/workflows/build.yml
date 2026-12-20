@@ -1,0 +1,73 @@
+name: Build theme to dist branch
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+# Prevent concurrent pushes to the dist branch from racing.
+concurrency:
+  group: build-dist
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Capture source commit message
+        id: src
+        run: echo "msg=$(git log -1 --pretty=%s)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install and build
+        env:
+          # Runtime config comes from repository Secrets only;
+          # never hard-code a Worker address in repo files.
+          VITE_API_BASE: ${{ secrets.API_BASE }}
+          VITE_TITLE: ${{ secrets.TITLE }}
+          VITE_BACKGROUND_IMAGE: ${{ secrets.BACKGROUND_IMAGE }}
+          VITE_CSP_API: ${{ secrets.CSP_API }}
+          VITE_CSP_STATIC: ${{ secrets.CSP_STATIC }}
+        run: |
+          npm ci || npm install
+          npm run build
+
+      - name: Append build output to dist branch (keep history, no force push)
+        env:
+          SRC_MSG: ${{ steps.src.outputs.msg }}
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Fetch dist if it exists; otherwise create it as an orphan branch.
+          if git ls-remote --exit-code --heads origin dist >/dev/null 2>&1; then
+            git fetch origin dist
+            git worktree add /tmp/dist-wt origin/dist
+          else
+            git worktree add --orphan -b dist /tmp/dist-wt
+          fi
+          # Replace contents with the new build, keep .git history intact.
+          cd /tmp/dist-wt
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -r "$GITHUB_WORKSPACE/dist/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          # Commit message preserves the source commit subject.
+          git commit -m "$SRC_MSG"
+          git push origin HEAD:dist
