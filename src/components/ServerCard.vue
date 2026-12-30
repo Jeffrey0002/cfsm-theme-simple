@@ -46,7 +46,10 @@ const nets = computed(() => {
     { key: 'node_4', name: site.value.customNames.node4, ping: s.value.ping_node_4, loss: s.value.loss_node_4 },
   ].filter((n) => (n.ping !== false && n.ping !== undefined) || (n.loss !== false && n.loss !== undefined))
   const limit = Number(themeOptions.value.three_net_panel_count) || all.length
-  return all.slice(0, Math.max(limit, 0)).map((n) => ({ ...n, series: windowValues(s.value.ping, n.key) }))
+  return all.slice(0, Math.max(limit, 0)).map((n) => {
+    const lv = windowValues(s.value.loss, n.key).filter((v) => typeof v === 'number')
+    return { ...n, series: windowValues(s.value.ping, n.key), lossAvg: lv.length ? lv.reduce((a, b) => a + b, 0) / lv.length : null }
+  })
 })
 
 
@@ -86,7 +89,7 @@ function barClass(v) { return v == null ? '' : v >= 90 ? 'crit' : v >= 70 ? 'war
         <div v-for="n in nets" :key="n.key" class="net" :class="{ timeout: online && n.ping === null }">
           <span class="net-name">{{ n.name }}</span>
           <b>{{ !online ? '—' : n.ping === null ? '超时' : fmtPing(n.ping) }}</b>
-          <span class="loss">{{ !online ? '—' : n.loss === null ? '丢包超时' : fmtPing(n.loss, '%') }}</span>
+          <span class="loss">{{ !online ? '—' : n.loss === null ? '丢包超时' : `丢包 ${Number(n.loss).toFixed(2)}%${n.lossAvg != null ? ` · 均${n.lossAvg.toFixed(2)}%` : ''}` }}</span>
           <Sparkline :values="n.series" :width="64" :height="14" />
         </div>
       </div>

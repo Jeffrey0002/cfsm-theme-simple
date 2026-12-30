@@ -25,7 +25,7 @@ function line(values) {
 function fmt(v) {
   if (v === null) return 'Timeout'
   if (typeof v !== 'number') return '-'
-  return `${v.toFixed(1)}${props.unit}`
+  return `${v.toFixed(props.unit === '%' ? 2 : 1)}${props.unit}`
 }
 function last(values) {
   for (let i = values.length - 1; i >= 0; i--) {
