@@ -110,7 +110,6 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
     <section class="hero">
       <p class="eyebrow">Server Network · Live</p>
       <h1>{{ site.title || 'CF Server Monitor' }}</h1>
-      <p class="subtitle">全球服务器 · 三网延迟 · 流量</p>
     </section>
 
     <p v-if="loading" class="hint">加载中…</p>
@@ -143,7 +142,6 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
 .hero { padding: 10px 2px 16px; }
 .eyebrow { margin: 0; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
 .hero h1 { margin: 6px 0 2px; font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -.01em; }
-.subtitle { margin: 0; color: var(--muted); font-size: 15px; }
 .metrics { display: flex; gap: 14px; margin-bottom: 14px; width: 100%; box-sizing: border-box; }
 .metric {
   background: var(--card); border: 1px solid var(--border); border-radius: 18px;
