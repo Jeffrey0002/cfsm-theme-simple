@@ -149,10 +149,7 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
   background: var(--card); border: 1px solid var(--border); border-radius: 18px;
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow);
 }
-.metric { padding: 20px 22px; position: relative; overflow: hidden; }
-.metric::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; }
-.metric.down::before { background: linear-gradient(90deg, var(--accent), transparent); }
-.metric.up::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+.metric { padding: 20px 22px; text-align: center; }
 .metric .arrow { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; margin-right: 7px; font-size: 13px; vertical-align: -5px; }
 .metric.down .arrow { background: rgba(167,139,250,.22); color: var(--accent); }
 .metric.up .arrow { background: rgba(45,212,191,.18); color: var(--accent2); }
