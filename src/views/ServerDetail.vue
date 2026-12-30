@@ -169,7 +169,7 @@ onBeforeUnmount(() => channel?.disconnect())
 .dot { width: 9px; height: 9px; border-radius: 50%; background: #e5484d; }
 .dot.on { background: #30a46c; }
 .muted { color: var(--muted); font-size: 13px; }
-.panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow); }
 .panel h3 { margin: 0 0 10px; font-size: 14px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; font-size: 13px; }
 .grid label { display: block; color: var(--muted); margin-bottom: 3px; }
@@ -177,7 +177,7 @@ onBeforeUnmount(() => channel?.disconnect())
 .ranges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .ranges button {
   border: 1px solid var(--border); background: var(--card); color: var(--muted);
-  border-radius: 999px; padding: 5px 14px; cursor: pointer; font-size: 13px;
+  border-radius: 999px; padding: 5px 14px; cursor: pointer; font-size: 13px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
 .ranges button.active { color: #fff; background: var(--accent); border-color: var(--accent); }
 .hint { text-align: center; color: var(--muted); padding: 48px 0; }

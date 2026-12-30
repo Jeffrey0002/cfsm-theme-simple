@@ -48,27 +48,48 @@ onMounted(async () => {
 </template>
 
 <style>
+/* Glassmorphism theme modelled on a dark "live network" dashboard:
+   deep purple-black base in dark mode, light glass in light mode.
+   The light/dark mechanism itself is unchanged (backend preference). */
 :root {
-  --bg: #f6f7f9; --card: #ffffff; --text: #1a1d21; --muted: #6b7280;
-  --border: #e5e7eb; --track: #eceef1; --accent: #4c8dff;
+  --bg: #eef0f7; --card: rgba(255, 255, 255, .62); --text: #17142b; --muted: #6a6785;
+  --border: rgba(80, 70, 160, .16); --track: rgba(80, 70, 160, .14); --accent: #6d5cff;
+  --accent2: #00b8a9; --ok: #12a150; --bad: #e5484d; --warn: #e8930c;
+  --cell: rgba(255, 255, 255, .5); --cell-bad: rgba(229, 72, 77, .12);
+  --glow1: rgba(109, 92, 255, .22); --glow2: rgba(0, 184, 169, .16);
+  --shadow: 0 10px 30px rgba(60, 50, 140, .12);
 }
 :root[data-theme='dark'] {
-  --bg: #111417; --card: #1a1e23; --text: #e8eaed; --muted: #9aa3ad;
-  --border: #2a2f36; --track: #262b31; --accent: #5b9dff;
+  --bg: #07040f; --card: rgba(255, 255, 255, .045); --text: #f2f0ff; --muted: #a49fc4;
+  --border: rgba(255, 255, 255, .09); --track: rgba(255, 255, 255, .09); --accent: #8b7cff;
+  --accent2: #2dd4bf; --ok: #34d399; --bad: #fb7185; --warn: #fbbf24;
+  --cell: rgba(255, 255, 255, .04); --cell-bad: rgba(251, 113, 133, .14);
+  --glow1: rgba(109, 92, 255, .32); --glow2: rgba(45, 212, 191, .14);
+  --shadow: 0 14px 36px rgba(0, 0, 0, .45);
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-variant-numeric: tabular-nums;
 }
-.app { min-height: 100vh; background-size: cover; background-position: center; background-attachment: fixed; }
+.app {
+  min-height: 100vh; background-size: cover; background-position: center; background-attachment: fixed;
+  background-image:
+    radial-gradient(900px 480px at 12% -8%, var(--glow1), transparent 60%),
+    radial-gradient(800px 440px at 88% -6%, var(--glow2), transparent 60%);
+}
 .topbar {
-  max-width: 1200px; margin: 0 auto; padding: 18px 16px 4px;
+  max-width: 1240px; margin: 0 auto; padding: 18px 20px 0;
   display: flex; align-items: center; justify-content: space-between;
 }
-.topbar .title { font-size: 18px; font-weight: 700; color: var(--text); text-decoration: none; }
-.topbar .admin { font-size: 13px; color: var(--muted); text-decoration: none; }
-.topbar .admin:hover { color: var(--text); }
+.topbar .title { font-size: 15px; font-weight: 700; letter-spacing: .04em; color: var(--text); text-decoration: none; }
+.topbar .admin {
+  font-size: 13px; color: var(--muted); text-decoration: none;
+  border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px;
+  background: var(--card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.topbar .admin:hover { color: var(--text); border-color: var(--accent); }
 .hint { text-align: center; color: var(--muted); padding: 48px 0; }
-.hint.err { color: #e5484d; }
+.hint.err { color: var(--bad); }
 </style>
