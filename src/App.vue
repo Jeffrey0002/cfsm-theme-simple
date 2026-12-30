@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import AppFooter from './components/AppFooter.vue'
 import TurnstileWidget from './components/TurnstileWidget.vue'
+import SakuraCanvas from './components/SakuraCanvas.vue'
 import { getConfig } from './utils/api.js'
 import { applyConfig, site } from './composables/useTheme.js'
 
@@ -31,6 +32,7 @@ onMounted(async () => {
 
 <template>
   <div class="app" :style="bgStyle">
+    <SakuraCanvas />
     <header class="topbar">
       <router-link to="/" class="title">{{ site.title || 'CF Server Monitor' }}</router-link>
       <a class="admin" href="/admin#/admin">管理</a>

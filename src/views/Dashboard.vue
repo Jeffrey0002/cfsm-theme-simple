@@ -111,12 +111,6 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
       <p class="eyebrow">Server Network · Live</p>
       <h1>{{ site.title || 'CF Server Monitor' }}</h1>
       <p class="subtitle">全球服务器 · 三网延迟 · 流量</p>
-      <p v-if="stats" class="big">{{ stats.online }} <span>/ {{ stats.total }} 台在线</span></p>
-      <p v-if="stats" class="summary">
-        {{ regionCount }} 个地区 · 本月已用 {{ fmtBytes(monthlyTotal) }} ·
-        在线机器平均最优延迟 {{ avgBestPing == null ? '—' : `${avgBestPing}ms` }} ·
-        当前 {{ timeoutCount }} 路超时，全部如实显示
-      </p>
     </section>
 
     <p v-if="loading" class="hint">加载中…</p>
@@ -160,9 +154,6 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
 .eyebrow { margin: 0; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
 .hero h1 { margin: 8px 0 2px; font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -.01em; }
 .subtitle { margin: 0; color: var(--muted); font-size: 15px; }
-.big { margin: 22px 0 6px; font-size: clamp(40px, 7vw, 64px); font-weight: 800; line-height: 1; }
-.big span { font-size: clamp(18px, 3vw, 26px); font-weight: 600; color: var(--muted); }
-.summary { margin: 0; color: var(--muted); font-size: 14px; }
 .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
 .metric {
   background: var(--card); border: 1px solid var(--border); border-radius: 18px;
