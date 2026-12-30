@@ -148,13 +148,12 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow);
 }
 .metric { padding: 20px 12px; text-align: center; flex: 1 1 0; width: 0; min-width: 0; height: 138px; overflow: hidden; box-sizing: border-box; }
-.metric b { font-size: clamp(18px, 5.2vw, 34px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.metric label { display: flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; overflow: hidden; max-width: 100%; }
+.metric b { font-size: clamp(18px, 5.2vw, 34px) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-align: center; }
 .metric span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.metric label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.metric label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; text-align: center; white-space: nowrap; }
 .metric b { display: block; font-size: 26px; line-height: 1.15; }
 .metric b.bad { color: var(--bad); }
-.metric span { display: block; margin-top: 5px; font-size: 12px; color: var(--muted); }
+.metric span { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); text-align: center; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
 .hint { text-align: center; color: var(--muted); padding: 48px 0; }
 .hint.err { color: var(--bad); }
