@@ -144,12 +144,12 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
 .eyebrow { margin: 0; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
 .hero h1 { margin: 6px 0 2px; font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -.01em; }
 .subtitle { margin: 0; color: var(--muted); font-size: 15px; }
-.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.metrics { display: flex; gap: 14px; margin-bottom: 14px; width: 100%; box-sizing: border-box; }
 .metric {
   background: var(--card); border: 1px solid var(--border); border-radius: 18px;
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow);
 }
-.metric { padding: 20px 12px; text-align: center; min-width: 0; overflow: hidden; }
+.metric { padding: 20px 12px; text-align: center; flex: 1 1 0; width: 0; min-width: 0; overflow: hidden; box-sizing: border-box; }
 .metric .arrow { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; margin-right: 7px; font-size: 13px; vertical-align: -5px; }
 .metric.down .arrow { background: rgba(167,139,250,.22); color: var(--accent); }
 .metric.up .arrow { background: rgba(45,212,191,.18); color: var(--accent2); }
