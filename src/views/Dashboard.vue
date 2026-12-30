@@ -117,12 +117,12 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
     <template v-else>
       <section class="metrics">
         <div class="metric down">
-          <label><span class="arrow">↓</span>实时下行</label>
+          <label>实时下行</label>
           <b>{{ fmtSpeed(liveIn) }}</b>
           <span>在线机器合计下载</span>
         </div>
         <div class="metric up">
-          <label><span class="arrow">↑</span>实时上行</label>
+          <label>实时上行</label>
           <b>{{ fmtSpeed(liveOut) }}</b>
           <span>在线机器合计上传</span>
         </div>
@@ -148,9 +148,6 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow);
 }
 .metric { padding: 20px 12px; text-align: center; flex: 1 1 0; width: 0; min-width: 0; height: 138px; overflow: hidden; box-sizing: border-box; }
-.metric .arrow { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 13px; flex: none; line-height: 1; }
-.metric.down .arrow { background: rgba(167,139,250,.22); color: var(--accent); }
-.metric.up .arrow { background: rgba(45,212,191,.18); color: var(--accent2); }
 .metric b { font-size: clamp(18px, 5.2vw, 34px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .metric label { display: flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; overflow: hidden; max-width: 100%; }
 .metric span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
