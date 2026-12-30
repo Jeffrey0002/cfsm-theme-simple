@@ -84,10 +84,7 @@ body {
     radial-gradient(900px 480px at 12% -8%, var(--glow1), transparent 60%),
     radial-gradient(800px 440px at 88% -6%, var(--glow2), transparent 60%);
 }
-.topbar {
-  max-width: 1240px; margin: 0 auto; padding: 18px 20px 0;
-  display: flex; align-items: center; justify-content: space-between;
-}
+.topbar { display: flex; justify-content: flex-start; align-items: center; padding: 14px 20px 0; max-width: 1240px; margin: 0 auto; }
 .topbar .title { font-size: 15px; font-weight: 700; letter-spacing: .04em; color: var(--text); text-decoration: none; }
 .topbar .admin {
   font-size: 13px; color: var(--muted); text-decoration: none;

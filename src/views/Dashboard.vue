@@ -117,25 +117,15 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
     <p v-else-if="error" class="hint err">{{ error }}</p>
     <template v-else>
       <section class="metrics">
-        <div class="metric">
-          <label>本月总流量</label>
-          <b>{{ fmtBytes(monthlyTotal) }}</b>
-          <span>{{ monthlyReported }} / {{ visible.length }} 台已上报{{ anyLimit ? '' : ' · 未设限额' }}</span>
-        </div>
-        <div class="metric">
-          <label>实时下行</label>
+        <div class="metric down">
+          <label><span class="arrow">↓</span>实时下行</label>
           <b>{{ fmtSpeed(liveIn) }}</b>
-          <span>上行 {{ fmtSpeed(liveOut) }}</span>
+          <span>在线机器合计下载</span>
         </div>
-        <div class="metric">
-          <label>平均最优延迟</label>
-          <b>{{ avgBestPing == null ? '—' : `${avgBestPing} ms` }}</b>
-          <span>在线机器三网最优的平均</span>
-        </div>
-        <div class="metric">
-          <label>实时上行</label>
+        <div class="metric up">
+          <label><span class="arrow">↑</span>实时上行</label>
           <b>{{ fmtSpeed(liveOut) }}</b>
-          <span>在线机器合计</span>
+          <span>在线机器合计上传</span>
         </div>
       </section>
 
@@ -154,12 +144,19 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
 .eyebrow { margin: 0; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
 .hero h1 { margin: 6px 0 2px; font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -.01em; }
 .subtitle { margin: 0; color: var(--muted); font-size: 15px; }
-.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
 .metric {
   background: var(--card); border: 1px solid var(--border); border-radius: 18px;
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow);
 }
-.metric { padding: 16px 18px; }
+.metric { padding: 20px 22px; position: relative; overflow: hidden; }
+.metric::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; }
+.metric.down::before { background: linear-gradient(90deg, var(--accent), transparent); }
+.metric.up::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+.metric .arrow { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; margin-right: 7px; font-size: 13px; vertical-align: -5px; }
+.metric.down .arrow { background: rgba(167,139,250,.22); color: var(--accent); }
+.metric.up .arrow { background: rgba(45,212,191,.18); color: var(--accent2); }
+.metric b { font-size: clamp(26px, 4.5vw, 36px); white-space: nowrap; }
 .metric label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .metric b { display: block; font-size: 26px; line-height: 1.15; }
 .metric b.bad { color: var(--bad); }
@@ -168,7 +165,6 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
 .hint { text-align: center; color: var(--muted); padding: 48px 0; }
 .hint.err { color: var(--bad); }
 @media (max-width: 720px) {
-  .metrics { grid-template-columns: 1fr 1fr; }
   .cards { grid-template-columns: 1fr; }
 }
 </style>
