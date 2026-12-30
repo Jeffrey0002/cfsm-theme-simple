@@ -94,21 +94,7 @@ function barClass(v) { return v == null ? '' : v >= 90 ? 'crit' : v >= 70 ? 'war
       </div>
     </div>
 
-    <div class="traffic">
-      <p>
-        本月流量
-        <template v-if="monthly == null">—</template>
-        <template v-else-if="limit">
-          已用 {{ fmtBytes(monthly) }} / {{ fmtBytes(limit) }} · 剩 {{ fmtBytes(Math.max(limit - monthly, 0)) }} · 每月 {{ s.reset_day || 1 }} 日重置
-        </template>
-        <template v-else>已用 {{ fmtBytes(monthly) }} · 不限量</template>
-        <span v-if="trafficPct != null" class="pct">{{ trafficPct.toFixed(1) }}%</span>
-        <span v-if="s.tags" class="asn">{{ s.tags }}</span>
-      </p>
-      <div v-if="trafficPct != null" class="bar wide">
-        <i :class="barClass(trafficPct)" :style="{ width: Math.min(trafficPct, 100) + '%' }"></i>
-      </div>
-    </div>
+    <div v-if="s.tags" class="traffic"><p><span class="asn">{{ s.tags }}</span></p></div>
   </article>
 </template>
 
