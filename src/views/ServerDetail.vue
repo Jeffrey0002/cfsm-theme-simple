@@ -131,7 +131,7 @@ onBeforeUnmount(() => channel?.disconnect())
         <div><label>磁盘</label><b>{{ fmtMB(server.disk_used) }} / {{ fmtMB(server.disk_total) }}</b></div>
         <div><label>↓ / ↑ 速度</label><b>{{ fmtSpeed(server.net_in_speed ?? server.net_in) }} / {{ fmtSpeed(server.net_out_speed ?? server.net_out) }}</b></div>
         <div><label>流量 ↓/↑</label><b>{{ fmtBytes(server.net_rx ?? server.traffic_in) }} / {{ fmtBytes(server.net_tx ?? server.traffic_out) }}</b></div>
-        <div><label>运行时间</label><b>{{ fmtUptime(server.uptime) }}</b></div>
+        <div><label>运营商</label><b>{{ server.tags || '—' }}</b></div>
         <div v-if="server.os"><label>系统</label><b>{{ server.os }}</b></div>
         <div v-if="String(server.ip_v4 ?? '0') === '1'"><label>IPv4</label><b>有</b></div>
         <div v-if="String(server.ip_v6 ?? '0') === '1'"><label>IPv6</label><b>有</b></div>
