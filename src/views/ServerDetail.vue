@@ -50,6 +50,7 @@ const lossSeries = computed(() => [
   { name: site.value.customNames.cm, color: '#f5a524', values: col('loss_cm') },
   { name: site.value.customNames.bgp, color: '#e5484d', values: history.value.map((r) => r.loss_bd ?? r.loss_bgp ?? false) },
 ])
+const times = computed(() => history.value.map((r) => r.timestamp))
 const hasPing = computed(() => pingSeries.value.some((s) => s.values.some((v) => v !== false)))
 const hasLoss = computed(() => lossSeries.value.some((s) => s.values.some((v) => v !== false)))
 
@@ -151,12 +152,12 @@ onBeforeUnmount(() => channel?.disconnect())
         >{{ HOUR_LABELS[h] }}</button>
       </div>
 
-      <section class="panel"><h3>CPU %</h3><LineChart :series="cpuSeries" unit="%" /></section>
-      <section class="panel"><h3>内存 %</h3><LineChart :series="memSeries" unit="%" /></section>
-      <section class="panel"><h3>网络 B/s</h3><LineChart :series="netSeries" /></section>
-      <section v-if="diskSeries" class="panel"><h3>磁盘 IO</h3><LineChart :series="diskSeries" /></section>
-      <section v-if="hasPing" class="panel"><h3>延时 ms</h3><LineChart :series="pingSeries" unit="ms" /></section>
-      <section v-if="hasLoss" class="panel"><h3>丢包 %</h3><LineChart :series="lossSeries" unit="%" /></section>
+      <section class="panel"><h3>CPU %</h3><LineChart :series="cpuSeries" :times="times" unit="%" /></section>
+      <section class="panel"><h3>内存 %</h3><LineChart :series="memSeries" :times="times" unit="%" /></section>
+      <section class="panel"><h3>网络 B/s</h3><LineChart :series="netSeries" :times="times" /></section>
+      <section v-if="diskSeries" class="panel"><h3>磁盘 IO</h3><LineChart :series="diskSeries" :times="times" /></section>
+      <section v-if="hasPing" class="panel"><h3>延时 ms</h3><LineChart :series="pingSeries" :times="times" unit="ms" /></section>
+      <section v-if="hasLoss" class="panel"><h3>丢包 %</h3><LineChart :series="lossSeries" :times="times" unit="%" /></section>
     </template>
     <p v-else class="hint">加载中…</p>
   </main>
