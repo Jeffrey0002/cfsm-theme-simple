@@ -133,9 +133,9 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
           <span>在线机器三网最优的平均</span>
         </div>
         <div class="metric">
-          <label>超时线路</label>
-          <b :class="{ bad: timeoutCount > 0 }">{{ timeoutCount }} 路</b>
-          <span>红色格子就是它</span>
+          <label>实时上行</label>
+          <b>{{ fmtSpeed(liveOut) }}</b>
+          <span>在线机器合计</span>
         </div>
       </section>
 
