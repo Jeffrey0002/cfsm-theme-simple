@@ -71,7 +71,6 @@ function barClass(v) { return v == null ? '' : v >= 90 ? 'crit' : v >= 70 ? 'war
       <span v-if="fmtPrice(s)" class="price">{{ fmtPrice(s) }}</span>
       <span class="pill" :class="{ on: online }">
         <template v-if="!online">离线</template>
-        <template v-else-if="s.tags">在线 · {{ s.tags }}</template>
         <template v-else>在线</template>
       </span>
     </header>
@@ -104,6 +103,7 @@ function barClass(v) { return v == null ? '' : v >= 90 ? 'crit' : v >= 70 ? 'war
         </template>
         <template v-else>已用 {{ fmtBytes(monthly) }} · 不限量</template>
         <span v-if="trafficPct != null" class="pct">{{ trafficPct.toFixed(1) }}%</span>
+        <span v-if="s.tags" class="asn">{{ s.tags }}</span>
       </p>
       <div v-if="trafficPct != null" class="bar wide">
         <i :class="barClass(trafficPct)" :style="{ width: Math.min(trafficPct, 100) + '%' }"></i>
@@ -153,6 +153,7 @@ header h3 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; o
 .net .loss { font-size: 12px; color: var(--muted); }
 .traffic { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 11px; }
 .traffic p { margin: 0; font-size: 12.5px; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; }
-.traffic .pct { margin-left: auto; color: var(--text); font-weight: 600; }
+.traffic .asn { margin-left: auto; color: var(--muted); white-space: nowrap; }
+.traffic .pct { margin-left: 0; color: var(--text); font-weight: 600; }
 .bar.wide { margin-top: 8px; height: 8px; border-radius: 4px; }
 </style>
