@@ -77,13 +77,16 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-variant-numeric: tabular-nums;
 }
-.app {
-  min-height: 100vh; background-size: cover; background-position: center; background-attachment: fixed;
+.app { min-height: 100vh; position: relative; }
+.app::before {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  transform: translateZ(0); will-change: transform;
   background-image:
     linear-gradient(var(--scrim1), var(--scrim2)),
     radial-gradient(900px 480px at 12% -8%, var(--glow1), transparent 60%),
     radial-gradient(800px 440px at 88% -6%, var(--glow2), transparent 60%);
 }
+.app > *:not(.sakura) { position: relative; z-index: 1; }
 .topbar { display: flex; justify-content: flex-start; align-items: center; padding: 14px 20px 0; max-width: 1240px; margin: 0 auto; }
 .topbar .title { font-size: 15px; font-weight: 700; letter-spacing: .04em; color: var(--text); text-decoration: none; }
 .topbar .admin {
