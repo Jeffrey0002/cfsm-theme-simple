@@ -79,7 +79,7 @@ body {
 }
 .app { min-height: 100vh; position: relative; }
 .app::before {
-  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  content: ''; position: fixed; left: 0; right: 0; top: -160px; bottom: -160px; z-index: 0; pointer-events: none;
   transform: translateZ(0); will-change: transform;
   background-image:
     linear-gradient(var(--scrim1), var(--scrim2)),
