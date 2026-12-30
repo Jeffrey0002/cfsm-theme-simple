@@ -99,7 +99,7 @@ function barClass(v) { return v == null ? '' : v >= 90 ? 'crit' : v >= 70 ? 'war
 </template>
 
 <style scoped>
-.card {
+.card { min-width: 0; overflow: hidden;
   background: var(--card); border: 1px solid var(--border); border-radius: 18px;
   padding: 18px; cursor: pointer; transition: border-color .15s, transform .15s;
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow);
@@ -127,7 +127,7 @@ header h3 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; o
 .nets-wrap { margin-top: 14px; }
 .nets-title { margin: 0 0 8px; font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: baseline; }
 .nets-title .speed { margin-left: auto; white-space: nowrap; }
-.nets { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+.nets { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
 .net {
   background: var(--cell); border: 1px solid var(--border); border-radius: 12px;
   padding: 9px 11px; display: grid; gap: 1px; color: var(--accent);

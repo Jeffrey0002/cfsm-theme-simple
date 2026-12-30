@@ -158,6 +158,6 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
 .hint { text-align: center; color: var(--muted); padding: 48px 0; }
 .hint.err { color: var(--bad); }
 @media (max-width: 720px) {
-  .cards { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
