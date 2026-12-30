@@ -13,13 +13,15 @@ const id = route.params.id
 
 const server = ref(null)
 const history = ref([])
-const hours = ref(0.167)
+const hours = ref(1)
 const error = ref('')
 let channel = null
 
 const HOUR_LABELS = { 0.167: '10分钟', 0.5: '30分钟', 1: '1小时', 6: '6小时', 12: '12小时', 24: '24小时', 48: '2天', 96: '4天', 168: '7天' }
 
 function rows(data) {
+  // /api/history/all returns a bare array of rows.
+  if (Array.isArray(data)) return data
   const list = data?.history || data?.data?.history || data?.data || data?.rows || []
   return Array.isArray(list) ? list : []
 }
