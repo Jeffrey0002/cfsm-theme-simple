@@ -88,7 +88,7 @@ function barClass(v) { return v == null ? '' : v >= 90 ? 'crit' : v >= 70 ? 'war
         <div v-for="n in nets" :key="n.key" class="net" :class="{ timeout: online && n.ping === null }">
           <span class="net-name">{{ n.name }}</span>
           <b>{{ !online ? '—' : n.ping === null ? '超时' : fmtPing(n.ping) }}</b>
-          <span class="loss">{{ !online ? '—' : n.loss === null ? '丢包超时' : `${Number(n.loss).toFixed(2)}%${n.lossAvg != null ? ` · 均${n.lossAvg.toFixed(2)}%` : ''}` }}</span>
+          <span class="loss">{{ !online ? '—' : n.loss === null ? '丢包超时' : `丢包 ${Number(n.loss).toFixed(2)}%${n.lossAvg != null ? ` · 均${n.lossAvg.toFixed(2)}%` : ''}` }}</span>
           <Sparkline :values="n.series" :width="64" :height="14" />
         </div>
       </div>
@@ -127,8 +127,7 @@ header h3 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; o
 .nets-wrap { margin-top: 14px; }
 .nets-title { margin: 0 0 8px; font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: baseline; }
 .nets-title .speed { margin-left: auto; white-space: nowrap; }
-.nets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.net { min-width: 0; overflow: hidden; }
+.nets { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
 .net {
   background: var(--cell); border: 1px solid var(--border); border-radius: 12px;
   padding: 9px 11px; display: grid; gap: 1px; color: var(--accent);
