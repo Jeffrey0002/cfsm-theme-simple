@@ -58,6 +58,7 @@ onMounted(async () => {
   --cell: rgba(255, 255, 255, .5); --cell-bad: rgba(229, 72, 77, .12);
   --glow1: rgba(109, 92, 255, .22); --glow2: rgba(0, 184, 169, .16);
   --shadow: 0 10px 30px rgba(60, 50, 140, .12);
+  --scrim1: rgba(238, 240, 247, .38); --scrim2: rgba(238, 240, 247, .55);
 }
 :root[data-theme='dark'] {
   --bg: #07040f; --card: rgba(255, 255, 255, .045); --text: #f2f0ff; --muted: #a49fc4;
@@ -66,6 +67,7 @@ onMounted(async () => {
   --cell: rgba(255, 255, 255, .04); --cell-bad: rgba(251, 113, 133, .14);
   --glow1: rgba(109, 92, 255, .32); --glow2: rgba(45, 212, 191, .14);
   --shadow: 0 14px 36px rgba(0, 0, 0, .45);
+  --scrim1: rgba(7, 4, 15, .52); --scrim2: rgba(7, 4, 15, .68);
 }
 * { box-sizing: border-box; }
 body {
@@ -76,6 +78,7 @@ body {
 .app {
   min-height: 100vh; background-size: cover; background-position: center; background-attachment: fixed;
   background-image:
+    linear-gradient(var(--scrim1), var(--scrim2)),
     radial-gradient(900px 480px at 12% -8%, var(--glow1), transparent 60%),
     radial-gradient(800px 440px at 88% -6%, var(--glow2), transparent 60%);
 }
