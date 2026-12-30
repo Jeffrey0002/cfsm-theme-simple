@@ -71,8 +71,8 @@ function barClass(v) { return v == null ? '' : v >= 90 ? 'crit' : v >= 70 ? 'war
       <span v-if="fmtPrice(s)" class="price">{{ fmtPrice(s) }}</span>
       <span class="pill" :class="{ on: online }">
         <template v-if="!online">离线</template>
-        <template v-else-if="best == null">在线 · 超时</template>
-        <template v-else>在线 · 最优 {{ Math.round(best) }}ms</template>
+        <template v-else-if="s.tags">在线 · {{ s.tags }}</template>
+        <template v-else>在线</template>
       </span>
     </header>
     <p v-if="subline" class="sub">{{ subline }}</p>
