@@ -139,7 +139,7 @@ header h3 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; o
 .net .loss { font-size: 12px; color: var(--muted); }
 .traffic { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 11px; }
 .traffic p { margin: 0; font-size: 12.5px; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; }
-.traffic .asn { margin-left: auto; color: var(--muted); white-space: nowrap; }
+.traffic .asn { margin-left: 0; color: var(--muted); white-space: nowrap; }
 .traffic .pct { margin-left: 0; color: var(--text); font-weight: 600; }
 .bar.wide { margin-top: 8px; height: 8px; border-radius: 4px; }
 </style>
