@@ -34,7 +34,7 @@ onMounted(async () => {
   <div class="app" :style="bgStyle">
     <SakuraCanvas />
     <header class="topbar">
-      <router-link to="/" class="title">{{ site.title || 'CF Server Monitor' }}</router-link>
+      <span></span>
       <a class="admin" href="/admin#/admin">管理</a>
     </header>
     <p v-if="error" class="hint err">{{ error }}</p>

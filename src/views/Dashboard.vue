@@ -150,9 +150,9 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
 
 <style scoped>
 .wrap { max-width: 1240px; margin: 0 auto; padding: 8px 20px 8px; }
-.hero { padding: 26px 2px 20px; }
+.hero { padding: 10px 2px 16px; }
 .eyebrow { margin: 0; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-.hero h1 { margin: 8px 0 2px; font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -.01em; }
+.hero h1 { margin: 6px 0 2px; font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -.01em; }
 .subtitle { margin: 0; color: var(--muted); font-size: 15px; }
 .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
 .metric {
