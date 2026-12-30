@@ -87,7 +87,7 @@ body {
     radial-gradient(800px 440px at 88% -6%, var(--glow2), transparent 60%);
 }
 .app > *:not(.sakura) { position: relative; z-index: 1; }
-.topbar { display: flex; justify-content: flex-end; align-items: center; padding: 14px 20px 0; max-width: 1240px; margin: 0 auto; }
+.topbar { display: flex; justify-content: flex-end; align-items: center; padding: 10px 20px 0; max-width: 1240px; margin: 0 auto; }
 .topbar .title { font-size: 15px; font-weight: 700; letter-spacing: .04em; color: var(--text); text-decoration: none; }
 .topbar .admin {
   font-size: 13px; color: var(--muted); text-decoration: none;

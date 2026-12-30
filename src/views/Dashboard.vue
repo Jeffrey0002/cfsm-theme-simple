@@ -139,7 +139,7 @@ onBeforeUnmount(() => channels.forEach((c) => c.disconnect()))
 
 <style scoped>
 .wrap { max-width: 1240px; margin: 0 auto; padding: 8px 20px 8px; }
-.hero { padding: 10px 2px 16px; }
+.hero { padding: 2px 2px 14px; margin-top: -6px; }
 .eyebrow { margin: 0; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
 .hero h1 { margin: 6px 0 2px; font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -.01em; }
 .metrics { display: flex; gap: 14px; margin-bottom: 14px; width: 100%; box-sizing: border-box; }
