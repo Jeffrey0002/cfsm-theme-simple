@@ -52,22 +52,22 @@ onMounted(async () => {
    deep purple-black base in dark mode, light glass in light mode.
    The light/dark mechanism itself is unchanged (backend preference). */
 :root {
-  --bg: #eef0f7; --card: rgba(255, 255, 255, .62); --text: #17142b; --muted: #6a6785;
-  --border: rgba(80, 70, 160, .16); --track: rgba(80, 70, 160, .14); --accent: #6d5cff;
-  --accent2: #00b8a9; --ok: #12a150; --bad: #e5484d; --warn: #e8930c;
-  --cell: rgba(255, 255, 255, .5); --cell-bad: rgba(229, 72, 77, .12);
-  --glow1: rgba(109, 92, 255, .22); --glow2: rgba(0, 184, 169, .16);
-  --shadow: 0 10px 30px rgba(60, 50, 140, .12);
-  --scrim1: rgba(255, 255, 255, .34); --scrim2: rgba(255, 255, 255, .52);
+  --bg: #07040f; --card: rgba(10, 8, 24, .42); --text: #f2f0ff; --muted: #c3bfe0;
+  --border: rgba(255, 255, 255, .14); --track: rgba(255, 255, 255, .14); --accent: #a78bfa;
+  --accent2: #2dd4bf; --ok: #34d399; --bad: #fb7185; --warn: #fbbf24;
+  --cell: rgba(10, 8, 24, .38); --cell-bad: rgba(251, 113, 133, .18);
+  --glow1: rgba(109, 92, 255, .32); --glow2: rgba(45, 212, 191, .14);
+  --shadow: 0 14px 36px rgba(0, 0, 0, .35);
+  --scrim1: rgba(7, 4, 15, .26); --scrim2: rgba(7, 4, 15, .40);
 }
 :root[data-theme='dark'] {
-  --bg: #eef0f7; --card: rgba(255, 255, 255, .62); --text: #17142b; --muted: #5d5a78;
-  --border: rgba(255, 255, 255, .55); --track: rgba(80, 70, 160, .14); --accent: #6d5cff;
-  --accent2: #00a896; --ok: #12a150; --bad: #e5484d; --warn: #d97706;
-  --cell: rgba(255, 255, 255, .5); --cell-bad: rgba(229, 72, 77, .12);
-  --glow1: rgba(109, 92, 255, .22); --glow2: rgba(0, 184, 169, .16);
-  --shadow: 0 10px 30px rgba(60, 50, 140, .16);
-  --scrim1: rgba(255, 255, 255, .34); --scrim2: rgba(255, 255, 255, .52);
+  --bg: #07040f; --card: rgba(10, 8, 24, .42); --text: #f2f0ff; --muted: #c3bfe0;
+  --border: rgba(255, 255, 255, .14); --track: rgba(255, 255, 255, .14); --accent: #a78bfa;
+  --accent2: #2dd4bf; --ok: #34d399; --bad: #fb7185; --warn: #fbbf24;
+  --cell: rgba(10, 8, 24, .38); --cell-bad: rgba(251, 113, 133, .18);
+  --glow1: rgba(109, 92, 255, .32); --glow2: rgba(45, 212, 191, .14);
+  --shadow: 0 14px 36px rgba(0, 0, 0, .35);
+  --scrim1: rgba(7, 4, 15, .26); --scrim2: rgba(7, 4, 15, .40);
 }
 * { box-sizing: border-box; }
 body {
